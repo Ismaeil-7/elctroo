@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> watt win - التطبيق الذكي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Cairo for Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#10B981', // Emerald green
+                        secondary: '#047857',
+                        accent: '#F59E0B', // Amber for points
+                        dark: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f3f4f6; }
+        .app-container { max-width: 414px; margin: 0 auto; background-color: #ffffff; height: 100vh; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.1); overflow: hidden;}
+        .content-area { flex: 1; overflow-y: auto; padding-bottom: 80px; }
+        .nav-bar { position: absolute; bottom: 0; width: 100%; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; padding: 10px 0; z-index: 10;}
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #6b7280; cursor: pointer; transition: 0.3s; width: 25%; font-size: 0.75rem; font-weight: 600; }
+        .nav-item.active { color: #10B981; }
+        .nav-item i { font-size: 1.25rem; margin-bottom: 4px; }
+        .hidden-tab { display: none; }
+        
+        /* Glowing effect for the load indicator */
+        .glow-green { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Header -->
+    <header class="bg-primary text-white p-4 flex justify-between items-center rounded-b-2xl shadow-md z-10 relative">
+        <div class="flex items-center gap-2">
+            <i class="fas fa-bolt text-2xl text-yellow-300"></i>
+            <h1 class="text-xl font-bold">watt win </h1>
+        </div>
+        <div class="flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full">
+            <i class="fas fa-coins text-yellow-300"></i>
+            <span class="font-bold">1,450 نقطة</span>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="content-area p-4" id="content-container">
+        
+        <!-- TAB 1: Home (الرئيسية) -->
+        <div id="tab-home" class="tab-content">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">أهلاً بك، عائلة إسماعيل 👋</h2>
+            
+            <!-- Load Indicator -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 text-center mb-6 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-green-500"></div>
+                <h3 class="text-gray-500 font-semibold mb-2">حالة استهلاك العمارة الآن</h3>
+                <div class="w-32 h-32 mx-auto rounded-full bg-green-50 border-4 border-green-500 flex flex-col items-center justify-center glow-green mb-3">
+                    <i class="fas fa-leaf text-3xl text-green-500 mb-1"></i>
+                    <span class="text-green-600 font-bold text-lg">حمل خفيف</span>
+                </div>
+                <p class="text-sm text-gray-600">الوقت الحالي مثالي لتشغيل الأجهزة الثقيلة بأمان.</p>
+            </div>
+
+            <!-- Schedule Appliance -->
+            <h3 class="font-bold text-gray-800 mb-3">سجل أجهزتك (Off-Peak)</h3>
+            <div class="bg-blue-50 rounded-xl p-4 border border-blue-100 mb-4">
+                <div class="flex justify-between items-center mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white p-2 rounded-lg text-blue-500"><i class="fas fa-wind text-xl"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">التكييف (3 حصان)</h4>
+                            <p class="text-xs text-gray-500">من 2:00 م إلى 4:00 م</p>
+                        </div>
+                    </div>
+                    <button class="bg-blue-500 text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow-sm hover:bg-blue-600">تعديل</button>
+                </div>
+                <div class="bg-white rounded-lg p-2 flex justify-between items-center border border-gray-100">
+                    <span class="text-xs font-semibold text-gray-600"><i class="fas fa-clock text-accent ml-1"></i> اقتراح لتوفير أكثر:</span>
+                    <span class="text-xs font-bold text-primary bg-green-50 px-2 py-1 rounded">شغله 5:00 م (+50 نقطة)</span>
+                </div>
+            </div>
+            
+            <button class="w-full bg-gray-100 text-gray-700 font-bold py-3 rounded-xl border border-gray-200 hover:bg-gray-200 transition">
+                <i class="fas fa-plus ml-2"></i> إضافة جهاز جديد
+            </button>
+        </div>
+
+        <!-- TAB 2: Leaderboard (أبطال التوفير) -->
+        <div id="tab-leaderboard" class="tab-content hidden-tab">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">أبطال التوفير 🏆</h2>
+                <p class="text-gray-500 text-sm">ترتيب سكان العمارة هذا الأسبوع</p>
+            </div>
+
+            <!-- Top 3 -->
+            <div class="flex justify-center items-end gap-2 mb-8 mt-4">
+                <!-- 2nd Place -->
+                <div class="flex flex-col items-center w-1/3">
+                    <div class="w-12 h-12 rounded-full bg-gray-200 border-2 border-gray-300 flex items-center justify-center text-xl font-bold mb-2">2</div>
+                    <div class="h-16 w-full bg-gray-100 rounded-t-lg flex flex-col items-center justify-end pb-2">
+                        <span class="text-xs font-bold">شقة 12</span>
+                        <span class="text-xs text-gray-500">1800 pt</span>
+                    </div>
+                </div>
+                <!-- 1st Place -->
+                <div class="flex flex-col items-center w-1/3">
+                    <i class="fas fa-crown text-yellow-400 text-2xl mb-1 drop-shadow"></i>
+                    <div class="w-16 h-16 rounded-full bg-yellow-100 border-4 border-yellow-400 flex items-center justify-center text-2xl font-bold mb-2">1</div>
+                    <div class="h-24 w-full bg-yellow-50 rounded-t-lg flex flex-col items-center justify-end pb-2 border-t-2 border-yellow-200">
+                        <span class="text-sm font-bold">عائلة إسماعيل</span>
+                        <span class="text-xs text-yellow-600 font-bold">2100 pt</span>
+                    </div>
+                </div>
+                <!-- 3rd Place -->
+                <div class="flex flex-col items-center w-1/3">
+                    <div class="w-12 h-12 rounded-full bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-xl font-bold mb-2">3</div>
+                    <div class="h-12 w-full bg-orange-50 rounded-t-lg flex flex-col items-center justify-end pb-2">
+                        <span class="text-xs font-bold">شقة 5</span>
+                        <span class="text-xs text-gray-500">1650 pt</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-2">
+                <div class="flex items-center justify-between p-3 border-b border-gray-50 bg-primary/10 rounded-lg mb-1">
+                    <div class="flex items-center gap-3">
+                        <span class="font-bold text-gray-500 w-4">4</span>
+                        <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">أنت</div>
+                        <span class="font-bold text-gray-800">عائلة زياد </span>
+                    </div>
+                    <span class="font-bold text-primary">1450 pt</span>
+                </div>
+                <div class="flex items-center justify-between p-3">
+                    <div class="flex items-center gap-3">
+                        <span class="font-bold text-gray-400 w-4">5</span>
+                        <div class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center text-xs"><i class="fas fa-user"></i></div>
+                        <span class="font-semibold text-gray-700">شباب الدور الـ 4</span>
+                    </div>
+                    <span class="font-semibold text-gray-500">1200 pt</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: QR Scanner (القاعات) -->
+        <div id="tab-qr" class="tab-content hidden-tab">
+            <h2 class="text-xl font-bold text-gray-800 text-center mb-2">مسؤولية القاعات المشتركة</h2>
+            <p class="text-center text-gray-500 text-sm mb-6">امسح الكود وأكد فصل الكهرباء لتحصل على النقاط</p>
+            
+            <!-- Fake Scanner Box -->
+            <div class="bg-gray-800 rounded-2xl h-64 w-full relative flex items-center justify-center overflow-hidden mb-6 shadow-inner">
+                <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 4px);"></div>
+                
+                <!-- Scanner Frame -->
+                <div class="w-48 h-48 border-2 border-primary relative z-10">
+                    <div class="absolute top-0 left-0 w-4 h-4 border-t-4 border-l-4 border-primary"></div>
+                    <div class="absolute top-0 right-0 w-4 h-4 border-t-4 border-r-4 border-primary"></div>
+                    <div class="absolute bottom-0 left-0 w-4 h-4 border-b-4 border-l-4 border-primary"></div>
+                    <div class="absolute bottom-0 right-0 w-4 h-4 border-b-4 border-r-4 border-primary"></div>
+                    <!-- Scanning line animation -->
+                    <div class="w-full h-0.5 bg-green-400 absolute left-0 shadow-[0_0_10px_#4ade80] scan-line"></div>
+                </div>
+                <p class="absolute bottom-4 text-white text-sm z-10"><i class="fas fa-camera mr-2"></i> وجه الكاميرا نحو الـ QR Code</p>
+            </div>
+
+            <!-- Manual Action -->
+            <div class="bg-white rounded-xl p-4 border border-gray-200 text-center">
+                <h3 class="font-bold text-gray-800 mb-1">قاعة الاجتماعات (أ)</h3>
+                <p class="text-xs text-gray-500 mb-4">هل تأكدت من إغلاق التكييف والأنوار؟</p>
+                <button class="w-full bg-primary text-white font-bold py-3 rounded-xl shadow-md hover:bg-secondary transition flex items-center justify-center gap-2" onclick="alert('تم تأكيد فصل الكهرباء بنجاح! تمت إضافة 100 نقطة لرصيدك.')">
+                    <i class="fas fa-check-circle"></i> تأكيد (Clear & Save)
+                </button>
+            </div>
+            <style>
+                @keyframes scan { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+                .scan-line { animation: scan 3s infinite linear; }
+            </style>
+        </div>
+
+        <!-- TAB 4: Rewards (المكافآت) -->
+        <div id="tab-rewards" class="tab-content hidden-tab">
+            <div class="bg-gradient-to-r from-accent to-yellow-500 rounded-2xl p-6 text-white mb-6 text-center shadow-lg relative overflow-hidden">
+                <i class="fas fa-star absolute top-2 right-2 text-yellow-200 opacity-50 text-4xl"></i>
+                <i class="fas fa-gift absolute -bottom-4 -left-4 text-yellow-600 opacity-20 text-6xl"></i>
+                <p class="text-yellow-100 text-sm mb-1">رصيدك الحالي</p>
+                <h2 class="text-4xl font-extrabold mb-1">1,450</h2>
+                <p class="text-sm font-semibold">نقطة توفير (Volt Points)</p>
+            </div>
+
+            <h3 class="font-bold text-gray-800 mb-3 text-lg">استبدل نقاطك 🎁</h3>
+            
+            <!-- Reward Item 1 -->
+            <div class="bg-white rounded-xl p-3 mb-3 border border-gray-100 shadow-sm flex items-center gap-4">
+                <div class="w-16 h-16 bg-red-50 rounded-lg flex items-center justify-center text-red-500 text-2xl shrink-0">
+                    <i class="fas fa-hamburger"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-gray-800 text-sm">وجبة كومبو مجانية</h4>
+                    <p class="text-xs text-gray-500">من مطاعم ماكدو..</p>
+                    <div class="mt-2 text-accent font-bold text-xs"><i class="fas fa-coins"></i> 2000 نقطة</div>
+                </div>
+                <button class="bg-gray-100 text-gray-400 text-xs px-3 py-2 rounded-lg font-bold cursor-not-allowed">قريباً</button>
+            </div>
+
+            <!-- Reward Item 2 -->
+            <div class="bg-white rounded-xl p-3 mb-3 border border-gray-100 shadow-sm flex items-center gap-4 relative overflow-hidden">
+                <div class="absolute left-0 top-0 h-full w-1 bg-primary"></div>
+                <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center text-blue-500 text-2xl shrink-0">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-gray-800 text-sm">كوبون خصم 50 ج.م</h4>
+                    <p class="text-xs text-gray-500">على مشتريات السوبرماركت</p>
+                    <div class="mt-2 text-accent font-bold text-xs"><i class="fas fa-coins"></i> 1000 نقطة</div>
+                </div>
+                <button class="bg-primary text-white text-xs px-3 py-2 rounded-lg font-bold shadow-sm hover:bg-secondary" onclick="alert('تم استبدال الكوبون بنجاح! راجع رسائلك.')">استبدال</button>
+            </div>
+            
+            <!-- Reward Item 3 -->
+            <div class="bg-white rounded-xl p-3 mb-3 border border-gray-100 shadow-sm flex items-center gap-4">
+                <div class="w-16 h-16 bg-green-50 rounded-lg flex items-center justify-center text-green-500 text-2xl shrink-0">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-gray-800 text-sm">خصم 10% من المصاريف</h4>
+                    <p class="text-xs text-gray-500">مصروفات الصيانة (للاتحاد)</p>
+                    <div class="mt-2 text-accent font-bold text-xs"><i class="fas fa-coins"></i> 5000 نقطة</div>
+                </div>
+                <button class="bg-gray-100 text-gray-400 text-xs px-3 py-2 rounded-lg font-bold cursor-not-allowed">قريباً</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="nav-bar shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div class="nav-item active" onclick="switchTab('home', this)">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('leaderboard', this)">
+            <i class="fas fa-trophy"></i>
+            <span>الترتيب</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('qr', this)">
+            <i class="fas fa-qrcode"></i>
+            <span>الماسح</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('rewards', this)">
+            <i class="fas fa-gift"></i>
+            <span>المكافآت</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId, element) {
+        // Hide all tabs
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.add('hidden-tab');
+        });
+        
+        // Remove active class from all nav items
+        document.querySelectorAll('.nav-item').forEach(nav => {
+            nav.classList.remove('active');
+            nav.querySelector('i').classList.remove('animate-bounce'); // remove animation if any
+        });
+        
+        // Show selected tab
+        document.getElementById('tab-' + tabId).classList.remove('hidden-tab');
+        
+        // Set active class on clicked nav item
+        element.classList.add('active');
+        
+        // Add a little pop animation to the icon
+        const icon = element.querySelector('i');
+        icon.style.transform = 'scale(1.2)';
+        setTimeout(() => { icon.style.transform = 'scale(1)'; }, 200);
+    }
+</script>
+
+</body>
+</html>
